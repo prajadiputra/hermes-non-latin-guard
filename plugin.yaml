@@ -1,0 +1,10 @@
+name: non-latin-guard
+version: "1.0.0"
+description: "Strips non-Latin scripts from LLM output — CJK, Kana, Hangul, Devanagari, Thai, Arabic, Cyrillic. Code blocks + inline code preserved. Safety net against open-source model drift."
+author: "praja + hermes"
+license: MIT
+provides_hooks:
+  - transform_llm_output
+commands:
+  - nonlatin
+requires_env: []
