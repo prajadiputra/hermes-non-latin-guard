@@ -113,6 +113,11 @@ def _on_transform_llm_output(response_text: str = "", **_) -> str | None:
         cleaned, removed = _strip_non_latin(response_text)
         if removed > 0:
             logger.info(f"non-latin-guard: stripped {removed} non-Latin characters")
+            # Hermes finalizer ignores empty string returns (treats as "no transform").
+            # If strip produced empty string, return placeholder so the original
+            # non-Latin text is actually replaced.
+            if not cleaned.strip():
+                return "[non-Latin content removed]"
         return cleaned
     except Exception as e:
         logger.warning(f"non-latin-guard error (passthrough): {e}")
